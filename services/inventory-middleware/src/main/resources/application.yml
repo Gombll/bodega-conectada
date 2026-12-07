@@ -1,0 +1,43 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: inventory-middleware
+  profiles:
+    default: dev
+  config:
+    import: optional:file:.env[.properties],optional:file:../../.env[.properties]
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+
+app:
+  pos:
+    base-url: http://localhost:8080
+    username: ${SYSTEM_USERNAME:sistema}
+    password: ${SYSTEM_PASSWORD:}
+  rappi:
+    base-url: http://localhost:8082
+  worker:
+    enabled: true
+    interval-ms: 1000
+    batch-size: 50
+    base-backoff-seconds: 2
+    max-backoff-seconds: 30
+    max-attempts: 10
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

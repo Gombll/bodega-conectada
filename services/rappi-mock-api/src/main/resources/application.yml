@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: rappi-mock-api
+  profiles:
+    default: dev
+  config:
+    import: optional:file:.env[.properties],optional:file:../../.env[.properties]
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+
+app:
+  pos:
+    base-url: http://localhost:8080
+    username: ${SYSTEM_USERNAME:sistema}
+    password: ${SYSTEM_PASSWORD:}
+  middleware:
+    base-url: http://localhost:8081
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

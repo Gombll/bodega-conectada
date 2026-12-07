@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pos-api
+  profiles:
+    default: dev
+  config:
+    # Lee el .env de la raíz del monorepo (formato KEY=VALUE) si existe.
+    import: optional:file:.env[.properties],optional:file:../../.env[.properties]
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 480
+    issuer: pos-api
+
+app:
+  system-user:
+    username: ${SYSTEM_USERNAME:sistema}
+    password: ${SYSTEM_PASSWORD:}
+  seed:
+    enabled: false
+    password: ${SEED_PASSWORD:}
+  middleware:
+    base-url: http://localhost:8081
+  relay:
+    enabled: true
+    interval-ms: 2000
+    batch-size: 50
+    base-backoff-seconds: 2
+    max-backoff-seconds: 30
+    sent-timeout-seconds: 120
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    pe.sie.inventory: INFO

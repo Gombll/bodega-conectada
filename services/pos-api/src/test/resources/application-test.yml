@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pos-test-${random.uuid};MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+security:
+  jwt:
+    # Solo para pruebas automatizadas; no es una credencial real.
+    secret: test-only-secret-not-used-anywhere-else-0123456789
+
+app:
+  system-user:
+    username: sistema
+    password: test-system-pass
+  seed:
+    enabled: true
+    password: test-pass
+  relay:
+    enabled: false

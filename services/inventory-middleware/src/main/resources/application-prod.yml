@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/middleware}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+app:
+  pos:
+    base-url: ${POS_API_URL:http://pos-api:8080}
+  rappi:
+    base-url: ${RAPPI_MOCK_URL:http://rappi-mock-api:8082}
