@@ -173,3 +173,43 @@ export interface StoreOrder {
   items: string
   createdAt: string
 }
+
+export type TicketChannel = 'STORE' | 'APP'
+
+export interface TicketLine {
+  productId: number | null
+  sku: string | null
+  productName: string | null
+  quantity: number
+  unitPrice: number
+  subtotal: number
+  stockBefore: number | null
+  stockAfter: number | null
+}
+
+export interface Ticket {
+  id: string
+  sourceId: number
+  channel: TicketChannel
+  reference: string
+  status: 'CONFIRMED' | 'REJECTED' | 'PENDING'
+  total: number
+  createdAt: string
+  soldBy: string | null
+  rejectReason: string | null
+  units: number
+  lines: TicketLine[]
+}
+
+export interface TicketsDay {
+  date: string
+  summary: {
+    storeTickets: number
+    storeTotal: number
+    appTickets: number
+    appTotal: number
+    rejectedTickets: number
+    unitsOut: number
+  }
+  tickets: Ticket[]
+}

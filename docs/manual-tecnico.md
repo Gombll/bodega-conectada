@@ -244,6 +244,10 @@ inventory, sales, middleware, rappi-mock, frontend). Los cambios se integran en 
   el pedido queda `REJECTED` con el motivo, sin tocar el inventario.
 - **Outbox** (`OutboxRelay`, cada 2 s): toma eventos `PENDING`/`RETRYING` vencidos, los envía al middleware y los
   marca `SENT`. Si la entrega falla, registra un `sync_error` con etapa `DELIVERY` y programa el reintento.
+- **Ventas** (`tickets/TicketService`, solo lectura): une las ventas del mostrador y los pedidos de la app de un día
+  (hora de Lima), con el nombre de cada producto, el vendedor y el stock antes/después de cada línea, que obtiene de
+  `inventory_movements` por `reference_type`/`reference_id` (`SALE`/`ORDER`). Los pedidos rechazados aparecen sin
+  movimiento de stock.
 - **Callback** (`InternalSyncController`): el middleware informa el resultado y el evento pasa a `SYNCED`,
   `RETRYING` o `FAILED`; los errores de la plataforma se guardan con etapa `TARGET`.
 - **Reintento manual** (`POST /api/sync/retry/{id}`): vuelve a poner en cola cualquier evento que no esté `SYNCED`
@@ -408,6 +412,7 @@ Referencia completa: Swagger UI de cada servicio, o los archivos de `docs/api/` 
 | `GET /api/inventory/movements` | Historial de movimientos | RF12 |
 | `GET /api/sync/events[/{id}]` | Envíos y sus errores | RF10, RF13 |
 | `POST /api/sync/retry/{id}` | Reintentar un envío | RF14 |
+| `GET /api/tickets?date=&channel=` | Ventas y pedidos de un día con detalle y stock antes/después | RF09, RF12 |
 | `GET /api/dashboard` | Indicadores | RF15 |
 | `GET /api/audit-logs` | Auditoría | RF16 |
 | `POST /internal/sync-events/{id}/result` | Resultado del middleware (SISTEMA_EXTERNO) | — |
@@ -453,7 +458,7 @@ curl -s localhost:8080/api/sales -H "Authorization: Bearer $TOKEN" \
 | `src/api` | `http.ts` (cliente `fetch` con token, errores `ApiError` con `code` y `fields`) y `types.ts` (DTO) |
 | `src/auth` | `AuthContext`: sesión en `sessionStorage`, roles, comercio elegido por los roles globales |
 | `src/components` | `Shell` (menú por rol), `StockPair` (contador tienda/app), `Modal`, `Toast`, estados |
-| `src/pages` | Login, Vender, Inventario, Sincronización, Indicadores, Auditoría, Equipo |
+| `src/pages` | Login, Vender, Ventas, Inventario, Sincronización, Indicadores, Auditoría, Equipo |
 | `src/store` | Tienda en línea simulada "al toque" |
 | `src/lib` | Carrito (reducer con montos en céntimos), formato de moneda y fechas es-PE, catálogo de la app |
 | `e2e` | Pruebas Playwright |
@@ -475,9 +480,9 @@ Comandos (en `apps/web`): `npm run dev`, `npm run build`, `npm test`, `npm run e
 
 | Nivel | Comando | Qué cubre |
 |---|---|---|
-| Backend (40 pruebas) | `mvn verify` en la raíz | JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria |
+| Backend (42 pruebas) | `mvn verify` en la raíz | JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria |
 | Frontend unitarias (4) | `npm test` en `apps/web` | Carrito: totales, límite de stock, quitar y vaciar |
-| Frontend E2E (5) | `npm run e2e` en `apps/web` | Flujos reales en Chrome; requiere los servicios encendidos |
+| Frontend E2E (6) | `npm run e2e` en `apps/web` | Flujos reales en Chrome; requiere los servicios encendidos |
 | Simulación del §8 | `powershell -ExecutionPolicy Bypass -File tests\simulacion.ps1` | Recorrido 20/20 → 17/17 → 15/17 → 15/15 → 14/14 contra los servicios |
 
 Casos de prueba del §9 del informe:
@@ -488,6 +493,7 @@ Casos de prueba del §9 del informe:
 | CP03, CP11 (catálogo, aislamiento por comercio) | `CatalogIntegrationTest` |
 | CP04, CP06, CP07, CP12 (venta, stock negativo, concurrencia, movimientos) | `SaleIntegrationTest`; CP04 también en E2E |
 | CP05, CP08, CP09, CP10 (pedido digital, duplicados, caída, reintento) | `OrderAndSyncIntegrationTest`, `MiddlewareIntegrationTest`; CP05 y CP09/CP10 también en E2E |
+| Historial de ventas RF09/RF12 (detalle, stock antes/después, rechazos, permisos) | `TicketIntegrationTest`; también en E2E |
 
 CP07 lanza 16 ventas simultáneas contra un stock de 10: deben aceptarse exactamente 10 y el stock final debe ser 0.
 Las pruebas E2E leen la contraseña demo de la variable `SEED_PASSWORD` o del `.env` de la raíz.
@@ -526,7 +532,7 @@ En `prod` el seeder está desactivado: el primer administrador general debe crea
 
 | Informe | Implementación |
 |---|---|
-| RF01–RF16 | Tabla de la [sección 10.1](#101-pos-api) y pantallas del manual de usuario |
+| RF01–RF16 | Tabla de la [sección 10.1](#101-pos-api) y pantallas del manual de usuario (RF09/RF12: pantalla *Ventas*) |
 | RNF01 seguridad | JWT, BCrypt, roles, aislamiento por comercio ([sección 9](#9-seguridad)) |
 | RNF de integridad | `CHECK (quantity >= 0)`, bloqueo pesimista, transacciones, idempotencia |
 | RNF de disponibilidad | Outbox + reintentos: la tienda vende aunque la plataforma esté caída |

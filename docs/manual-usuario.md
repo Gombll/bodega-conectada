@@ -14,15 +14,16 @@ programar.
 3. [Iniciar y cerrar sesión](#3-iniciar-y-cerrar-sesión)
 4. [Qué ve cada rol](#4-qué-ve-cada-rol)
 5. [Vender en el mostrador](#5-vender-en-el-mostrador)
-6. [Inventario](#6-inventario)
-7. [Sincronización con la app](#7-sincronización-con-la-app)
-8. [Indicadores](#8-indicadores)
-9. [Auditoría](#9-auditoría)
-10. [Equipo](#10-equipo)
-11. [Tienda en línea (clientes)](#11-tienda-en-línea-clientes)
-12. [Uso desde el celular](#12-uso-desde-el-celular)
-13. [Guion de demostración](#13-guion-de-demostración)
-14. [Preguntas frecuentes y problemas](#14-preguntas-frecuentes-y-problemas)
+6. [Ventas: el ticket de cada venta y pedido](#6-ventas-el-ticket-de-cada-venta-y-pedido)
+7. [Inventario](#7-inventario)
+8. [Sincronización con la app](#8-sincronización-con-la-app)
+9. [Indicadores](#9-indicadores)
+10. [Auditoría](#10-auditoría)
+11. [Equipo](#11-equipo)
+12. [Tienda en línea (clientes)](#12-tienda-en-línea-clientes)
+13. [Uso desde el celular](#13-uso-desde-el-celular)
+14. [Guion de demostración](#14-guion-de-demostración)
+15. [Preguntas frecuentes y problemas](#15-preguntas-frecuentes-y-problemas)
 
 ## 1. Qué hace el sistema
 
@@ -89,6 +90,7 @@ dirección de otra pantalla, el sistema lo devuelve a la suya.
 | Pantalla | Vendedor | Admin. del comercio | Operador técnico | Admin. general |
 |---|:-:|:-:|:-:|:-:|
 | Vender | ✓ | ✓ | | ✓ |
+| Ventas | | ✓ | ✓ | ✓ |
 | Inventario | | ✓ | | ✓ |
 | Sincronización | | ✓ | ✓ | ✓ |
 | Indicadores | | ✓ | ✓ | ✓ |
@@ -117,13 +119,53 @@ Lo que el sistema cuida por usted:
 - **La app se actualiza sola.** No tiene que hacer nada más: en unos 2 segundos la app de delivery ya muestra el
   nuevo stock.
 
-## 6. Inventario
+## 6. Ventas: el ticket de cada venta y pedido
+
+![Pantalla Ventas con el ticket de un pedido de al toque](manual/img/11-ventas.png)
+
+Aquí se ve **cada venta del mostrador y cada pedido que llegó por la app "al toque"**, con su ticket completo.
+Responde a *qué se vendió, por dónde, a qué hora y cuánto se descontó del stock*.
+
+**Arriba, el resumen del día:**
+
+- En verde, lo vendido **en el mostrador** y cuántas ventas fueron.
+- En azul, lo vendido **por la app** y cuántos pedidos se confirmaron.
+- Las **unidades descontadas del stock** entre ambos canales.
+- Los **pedidos rechazados** por falta de stock.
+
+**La lista.** Cada fila es una venta o un pedido, el más reciente arriba. La franja de color de la izquierda dice
+de dónde vino: **verde** para el mostrador (con el nombre de quien atendió), **azul** para *al toque* y **rojo**
+para un pedido rechazado. Se ve la hora, un resumen de lo que se llevó (por ejemplo *2 × Agua mineral 625 ml,
+1 × Gaseosa 500 ml*) y el total. Con **Todo / Mostrador / App de delivery** se filtra por canal. La lista se
+actualiza sola: un pedido nuevo de la app aparece en segundos.
+
+**El ticket.** Al tocar una fila se abre su ticket (a la derecha en computadora, debajo de la fila en el celular):
+
+| Dato | Ejemplo |
+|---|---|
+| Canal y número | *Pedido por al toque*, Pedido n.º 33 (o *Venta en mostrador*, Venta n.º 12) |
+| Fecha, hora y quién atendió | 7 dic. 2026, 7:55 p. m., atendió vendedor |
+| Código en la app | El identificador del pedido en la plataforma de delivery |
+| Cada producto | Nombre, precio unitario, cantidad descontada (**−2**) e importe |
+| **Stock antes → después** | *Stock 12 → **10***: cuánto había y cuánto quedó tras esa venta |
+| Total | Unidades descontadas y monto total |
+
+Si un pedido fue **rechazado**, el ticket lo dice en rojo con el motivo (por ejemplo, *disponible 10, solicitado
+50*). En ese caso no se descontó stock ni se cobró: el total aparece tachado.
+
+**Otros días.** Con las flechas **‹ ›** o el calendario de arriba a la derecha se consultan días anteriores.
+
+> ¿Por qué un pedido rechazado por la app no siempre aparece aquí? Si el catálogo de *al toque* ya sabía que no
+> había stock, la propia app lo rechaza y el pedido nunca llega a la bodega. Aquí solo aparecen los pedidos que
+> llegaron a la bodega; los rechazados por la bodega son los que entraron cuando la app todavía mostraba stock.
+
+## 7. Inventario
 
 ![Pantalla Inventario](manual/img/03-inventario.png)
 
 Cada producto muestra dos números juntos: **verde, el stock de la tienda**, y **azul, lo que ve el cliente en la
 app**. Normalmente son iguales. Si están rodeados de amarillo, el cambio todavía va en camino o está esperando un
-reintento (vea [Sincronización](#7-sincronización-con-la-app)).
+reintento (vea [Sincronización](#8-sincronización-con-la-app)).
 
 ### Registrar un producto nuevo
 
@@ -151,7 +193,7 @@ misma ventana, **Desactivar producto** lo quita de la venta y de la app sin borr
 No es posible dejar un producto con stock negativo. Cada movimiento queda guardado con fecha, usuario y motivo;
 para verlos, presione **Historial**.
 
-## 7. Sincronización con la app
+## 8. Sincronización con la app
 
 ![Pantalla Sincronización durante una caída simulada de la app](manual/img/05-sincronizacion-caida.png)
 
@@ -183,7 +225,7 @@ Esta pantalla responde a la pregunta *¿la app muestra lo mismo que la tienda?*
 
 > La caída simulada afecta a todo el sistema y a todos los usuarios. Recuerde reconectar al terminar la prueba.
 
-## 8. Indicadores
+## 9. Indicadores
 
 ![Pantalla Indicadores](manual/img/06-indicadores.png)
 
@@ -196,7 +238,7 @@ Un resumen del día que se actualiza solo cada 5 segundos:
 - **Porcentaje de envíos que llegaron a la app**. La meta del proyecto es al menos 99 % (RNF08). La barra muestra
   cuántos están sincronizados, en camino, reintentando y fallidos.
 
-## 9. Auditoría
+## 10. Auditoría
 
 ![Pantalla Auditoría](manual/img/07-auditoria.png)
 
@@ -206,7 +248,7 @@ corresponde. Estos registros no se pueden editar ni borrar. Con **Mostrar** se f
 
 Las acciones del usuario `system` son las que hace el propio sistema, como cargar los datos de demostración.
 
-## 10. Equipo
+## 11. Equipo
 
 ![Pantalla Equipo](manual/img/08-equipo.png)
 
@@ -220,7 +262,7 @@ Cada persona debe entrar con su propio usuario: así la auditoría sabe quién r
 El administrador del comercio solo puede crear vendedores y administradores de **su** comercio. El administrador
 general puede crear cualquier rol para cualquier comercio y, además, registra comercios nuevos.
 
-## 11. Tienda en línea (clientes)
+## 12. Tienda en línea (clientes)
 
 ![Tienda en línea al toque con un pedido armado](manual/img/09-tienda.png)
 
@@ -241,7 +283,7 @@ Abra http://localhost:5173/tienda. No necesita usuario.
 El catálogo se actualiza solo cada pocos segundos, así que una venta en el mostrador también se refleja aquí.
 El enlace **Soy del comercio** lleva a la pantalla de inicio de sesión del personal.
 
-## 12. Uso desde el celular
+## 13. Uso desde el celular
 
 ![Pantalla Sincronización en un celular](manual/img/10-celular.png)
 
@@ -249,7 +291,7 @@ Todas las pantallas funcionan en el celular. El menú pasa a una barra en la par
 lados si no ve todas las opciones) y las tablas se reacomodan en bloques. Para usarlo desde otro dispositivo de
 la misma red wifi, vea la sección *Acceso desde otro dispositivo* del manual técnico.
 
-## 13. Guion de demostración
+## 14. Guion de demostración
 
 Reproduce el caso del §8 del informe en unos 5 minutos. Empiece con los datos limpios (todos los productos en 20).
 
@@ -261,12 +303,13 @@ Reproduce el caso del §8 del informe en unos 5 minutos. Empiece con los datos l
 | 4 | `vendedor`, Vender | Venda 2 aguas | Venta registrada; tienda 15, app 17, envío en *Reintentando* |
 | 5 | `admin.bodega`, Sincronización | **Reconectar la app** | 15 / 15, *Todo coincide con la app* |
 | 6 | Cliente, `/tienda` | Pida 1 agua | *Confirmado*; 14 / 14 |
-| 7 | `admin.bodega`, Auditoría e Indicadores | Revise | Cada paso registrado; 100 % de envíos sincronizados |
+| 7 | `admin.bodega`, Ventas | Abra el pedido de la app | Ticket con *Agua mineral 625 ml −1* y *Stock 15 → 14* |
+| 8 | `admin.bodega`, Auditoría e Indicadores | Revise | Cada paso registrado; 100 % de envíos sincronizados |
 
 Consejo: abra la pantalla del vendedor y la del administrador en dos ventanas distintas (una de ellas en modo
 incógnito) para ver los cambios a la vez.
 
-## 14. Preguntas frecuentes y problemas
+## 15. Preguntas frecuentes y problemas
 
 **La pantalla dice "No se pudo cargar…" o se queda cargando.** Alguno de los servicios está apagado. Pida que se
 ejecute de nuevo el script de arranque (manual técnico, sección 3).
