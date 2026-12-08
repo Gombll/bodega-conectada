@@ -266,21 +266,41 @@ general puede crear cualquier rol para cualquier comercio y, además, registra c
 
 ![Tienda en línea al toque con un pedido armado](manual/img/09-tienda.png)
 
-Abra http://localhost:5173/tienda. No necesita usuario.
+Abra http://localhost:5173/tienda. No necesita usuario. La tienda se ve y se usa como una app de delivery: en
+este proyecto **"al toque" hace el papel de Rappi**, como recuerda la franja oscura de arriba. Es una marca
+ficticia; no usa el nombre ni el logo de Rappi.
 
-1. Si hay más de un comercio, elija la tienda arriba a la derecha (*Bodega San Miguel* o *Minimarket El Sol*).
-2. Presione **Agregar** en los productos que quiera. Bajo cada uno se indica *Disponible*, *¡Quedan 3!* o
-   *Agotado*. No se puede pedir más de lo que hay.
-3. Revise **Tu pedido**, ajuste cantidades con **−** y **+**, y presione **Hacer pedido**.
-4. El resultado aparece en **Mis pedidos**:
+Lo que se ve en pantalla:
 
-| Estado | Qué pasó |
+- **Barra superior**: la dirección de entrega (simulada), un buscador de productos y el botón del pedido con el
+  número de productos agregados.
+- **Tiendas cerca de ti**: elija *Bodega San Miguel* o *Minimarket El Sol*. Cada tienda indica su tiempo de entrega.
+  Al cambiar de tienda, el pedido en curso se vacía.
+- **Cabecera de la tienda**: si está abierta, tiempo estimado, envío gratis y pago contra entrega.
+- **Productos**: foto ilustrativa, precio y nombre. Cuando quedan pocas unidades aparece *¡Quedan 4!*, y si no hay
+  stock, *Agotado*. Estas cantidades son las que la bodega sincroniza: si se vende en el mostrador, aquí baja en
+  segundos.
+
+Cómo hacer un pedido:
+
+1. Toque **+** sobre la foto del producto. El botón se convierte en un contador **− 1 +** para ajustar la cantidad.
+   No se puede pedir más de lo que hay.
+2. Revise **Tu pedido** a la derecha (en el celular, toque la barra azul **Ver mi pedido** que aparece abajo):
+   productos, envío y total.
+3. Presione **Hacer pedido**.
+
+![Seguimiento de un pedido confirmado](manual/img/12-seguimiento.png)
+
+En **Mis pedidos**, el último pedido muestra su **seguimiento** paso a paso:
+
+| Paso | Qué significa |
 |---|---|
-| Confirmado | La tienda aceptó el pedido y descontó el stock |
-| Rechazado | La tienda ya no tenía stock suficiente; se indica el motivo |
-| Sin conexión | No se pudo hablar con la tienda. Presione **Reintentar**: el pedido no se duplica |
+| Pedido enviado | La app mandó el pedido a la bodega |
+| La tienda confirmó tu pedido | La bodega revisó su stock real y lo descontó; desde ese momento aparece en su pantalla **Ventas** |
+| Preparando tu pedido | Con el tiempo estimado. El reparto no se simula en este proyecto |
+| La tienda no pudo aceptarlo (en rojo) | No había stock suficiente; se indica el motivo |
+| Sin conexión con la tienda (en rojo) | Presione **Reintentar pedido**: el pedido no se duplica |
 
-El catálogo se actualiza solo cada pocos segundos, así que una venta en el mostrador también se refleja aquí.
 El enlace **Soy del comercio** lleva a la pantalla de inicio de sesión del personal.
 
 ## 13. Uso desde el celular
