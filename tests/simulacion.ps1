@@ -1,4 +1,4 @@
-# Simulacion del flujo principal (seccion 8 del informe) contra los 3 servicios en ejecucion.
+﻿# Simulacion del flujo principal (seccion 8 del informe) contra los 3 servicios en ejecucion.
 #   Inicial 20/20 -> venta de 3 -> 17/17 -> caida + venta de 2 -> 15/17 (pendiente)
 #   -> reconexion + reintento -> 15/15 -> pedido digital de 1 -> 14/14
 # Uso:  powershell -ExecutionPolicy Bypass -File tests\simulacion.ps1 [-Password <SEED_PASSWORD>]

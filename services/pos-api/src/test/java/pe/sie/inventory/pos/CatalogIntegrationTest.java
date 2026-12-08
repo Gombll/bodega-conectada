@@ -87,4 +87,16 @@ class CatalogIntegrationTest extends IntegrationTestSupport {
                         "fullName", "X", "roles", java.util.List.of("ADMIN_GENERAL"))))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    void adminDeComercioListaSoloSuEquipo() throws Exception {
+        String bodega = login("admin.bodega");
+        mvc.perform(get("/api/users").param("merchantId", "1").header("Authorization", "Bearer " + bodega))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[*].username").value(org.hamcrest.Matchers.hasItems("admin.bodega", "vendedor")))
+                .andExpect(jsonPath("$.content[*].merchantId").value(org.hamcrest.Matchers.everyItem(org.hamcrest.Matchers.is(1))));
+        // aunque pida otro comercio, solo ve el suyo
+        mvc.perform(get("/api/users").param("merchantId", "2").header("Authorization", "Bearer " + bodega))
+                .andExpect(status().isForbidden());
+    }
 }
