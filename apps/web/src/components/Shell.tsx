@@ -9,6 +9,7 @@ interface NavItem { to: string; label: string; icon: IconName; roles: Role[] }
 
 export const NAV: NavItem[] = [
   { to: '/vender', label: 'Vender', icon: 'sell', roles: ['VENDEDOR', 'ADMIN_COMERCIO', 'ADMIN_GENERAL'] },
+  { to: '/ventas', label: 'Ventas', icon: 'receipt', roles: ['ADMIN_COMERCIO', 'ADMIN_GENERAL', 'OPERADOR_TECNICO'] },
   { to: '/inventario', label: 'Inventario', icon: 'boxes', roles: ['ADMIN_COMERCIO', 'ADMIN_GENERAL'] },
   { to: '/sincronizacion', label: 'Sincronización', icon: 'sync', roles: ['ADMIN_COMERCIO', 'ADMIN_GENERAL', 'OPERADOR_TECNICO'] },
   { to: '/indicadores', label: 'Indicadores', icon: 'chart', roles: ['ADMIN_COMERCIO', 'ADMIN_GENERAL', 'OPERADOR_TECNICO'] },

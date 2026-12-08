@@ -64,6 +64,25 @@ test('CP05: un pedido en la tienda simulada se confirma con el stock real', asyn
   await expect(page.getByRole('region', { name: 'Mis pedidos' }).getByText('Confirmado').first()).toBeVisible()
 })
 
+test('RF09: un pedido de al toque aparece en Ventas con su detalle y el stock descontado', async ({ page }) => {
+  await page.goto('/tienda')
+  await page.getByRole('button', { name: 'Agregar Leche evaporada 400 g' }).click()
+  await page.getByRole('button', { name: 'Agregar Leche evaporada 400 g' }).click()
+  await page.getByRole('button', { name: 'Hacer pedido' }).click()
+  await expect(page.getByText('Pedido confirmado por Bodega San Miguel')).toBeVisible()
+
+  await login(page, 'admin.bodega')
+  await page.goto('/ventas?canal=APP')
+  await page.locator('.sale-row', { hasText: '2 × Leche evaporada 400 g' }).first().click()
+  const receipt = page.locator('.sale-aside .receipt')
+  await expect(receipt.getByText('Pedido por al toque')).toBeVisible()
+  await expect(receipt.getByText('Leche evaporada 400 g')).toBeVisible()
+  await expect(receipt.locator('.receipt-qty')).toHaveText('−2')
+  await expect(receipt.locator('.receipt-stock')).toHaveText(/Stock (\d+) → (\d+)/)
+  const [, before, after] = (await receipt.locator('.receipt-stock').innerText()).match(/(\d+) → (\d+)/) ?? []
+  expect(Number(before) - Number(after)).toBe(2)
+})
+
 test.describe('caída simulada', () => {
   // La caída es un estado global del simulador: se deja siempre apagada.
   test.beforeEach(async ({ request }) => { await request.post('/mock/admin/outage', { data: { enabled: false } }) })

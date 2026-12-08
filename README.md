@@ -115,6 +115,7 @@ Los 14 del informe (§7) más los que piden los RF:
 | `GET /api/inventory/movements` | Consultar movimientos | RF12 |
 | `GET /api/sync/events[/{id}]` | Sincronizaciones y sus errores | RF10, RF13 |
 | `POST /api/sync/retry/{id}` | Reintentar | RF14 |
+| `GET /api/tickets?date=&channel=` | Ventas y pedidos del día con detalle y stock antes/después | RF09, RF12 |
 | `GET /api/dashboard` | Indicadores | RF15 |
 | `GET /api/audit-logs` | Auditoría | RF16 |
 | `POST /internal/sync-events/{id}/result` | Callback del middleware (solo SISTEMA_EXTERNO) | — |
@@ -124,7 +125,7 @@ Especificaciones OpenAPI exportadas y colección Postman en [`docs/api/`](docs/a
 
 ## Pruebas (casos del §9)
 
-`mvn verify` ejecuta 40 pruebas (JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria):
+`mvn verify` ejecuta 42 pruebas (JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria):
 
 | Caso | Prueba |
 |---|---|
@@ -132,6 +133,7 @@ Especificaciones OpenAPI exportadas y colección Postman en [`docs/api/`](docs/a
 | CP03, CP11 | `CatalogIntegrationTest` |
 | CP04, CP06, CP07, CP12 | `SaleIntegrationTest` (CP07: 16 ventas concurrentes contra stock 10 → 10 aceptadas, 6 rechazadas, stock final 0) |
 | CP05, CP08, CP09, CP10 | `OrderAndSyncIntegrationTest` (pos-api) y `MiddlewareIntegrationTest` |
+| Historial de ventas (RF09, RF12) | `TicketIntegrationTest` |
 | Reglas de stock (unitarias) | `InventoryServiceTest` |
 | Simulador | `RappiMockIntegrationTest` |
 | Flujo completo con los 3 servicios | `tests/simulacion.ps1` |
@@ -143,6 +145,7 @@ Una sola app React 19 + TypeScript (Vite) con tres áreas según el rol:
 | Ruta | Quién | Qué hace |
 |---|---|---|
 | `/vender` | Vendedor, admin de comercio | POS: ticket, cobro con `Idempotency-Key` (no duplica la venta si se reintenta) |
+| `/ventas` | Admins y operador técnico | Ticket de cada venta del mostrador y cada pedido de la app, con stock antes → después |
 | `/inventario`, `/sincronizacion`, `/indicadores`, `/auditoria`, `/equipo` | Admins y operador técnico | Inventario con stock tienda/app lado a lado, envíos a la app con reintento y caída simulada, indicadores, auditoría, usuarios |
 | `/tienda` | Público | "al toque", plataforma de delivery **ficticia** (rappi-mock-api): catálogo, carrito y pedidos |
 
@@ -155,7 +158,7 @@ npm run e2e        # Playwright con el Chrome del equipo; requiere los 3 servici
 npm run build      # build de producción en dist/
 ```
 
-Las pruebas E2E (`apps/web/e2e/flujo.spec.ts`) cubren CP02, CP04, CP05 y CP09/CP10 desde la interfaz, y leen
+Las pruebas E2E (`apps/web/e2e/flujo.spec.ts`) cubren CP02, CP04, CP05, CP09/CP10 y la pantalla Ventas desde la interfaz, y leen
 la contraseña demo de `SEED_PASSWORD` o del `.env` de la raíz.
 
 ## Perfil `prod` y pendientes

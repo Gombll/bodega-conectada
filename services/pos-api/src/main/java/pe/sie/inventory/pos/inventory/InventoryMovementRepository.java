@@ -1,5 +1,6 @@
 package pe.sie.inventory.pos.inventory;
 
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,4 +17,6 @@ public interface InventoryMovementRepository extends JpaRepository<InventoryMove
                                    Pageable pageable);
 
     long countByProductId(Long productId);
+
+    List<InventoryMovement> findByReferenceTypeAndReferenceIdIn(String referenceType, java.util.Collection<Long> referenceIds);
 }

@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from './auth/AuthContext'
 import { homeFor, Shell } from './components/Shell'
 import { ToastProvider } from './components/Toast'
 import { AuditPage } from './pages/AuditPage'
+import { SalesPage } from './pages/SalesPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { InventoryPage } from './pages/InventoryPage'
 import { LoginPage } from './pages/LoginPage'
@@ -48,6 +49,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/tienda" element={<StorePage />} />
               <Route element={<RequireRole roles={[...SELL, ...WATCH]}><Shell /></RequireRole>}>
                 <Route path="/vender" element={<RequireRole roles={SELL}><PosPage /></RequireRole>} />
+                <Route path="/ventas" element={<RequireRole roles={WATCH}><SalesPage /></RequireRole>} />
                 <Route path="/inventario" element={<RequireRole roles={MANAGE}><InventoryPage /></RequireRole>} />
                 <Route path="/sincronizacion" element={<RequireRole roles={WATCH}><SyncPage /></RequireRole>} />
                 <Route path="/indicadores" element={<RequireRole roles={WATCH}><DashboardPage /></RequireRole>} />

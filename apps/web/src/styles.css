@@ -1209,3 +1209,291 @@ textarea {
     justify-content: flex-start !important;
   }
 }
+
+/* ---------- Ventas: lista del día + ticket ---------- */
+.day-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.day-picker .input {
+  width: auto;
+}
+
+.day-picker .btn {
+  font-size: var(--t-l);
+  line-height: 1;
+}
+
+.sales-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sale-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sale-list > li + li {
+  border-top: 1px solid #e3e9e0;
+}
+
+.sale-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.7rem 0.6rem 0.7rem 0.75rem;
+  border: 0;
+  border-left: 4px solid var(--store);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sale-row.sale-app {
+  border-left-color: var(--app);
+}
+
+.sale-row.sale-rejected {
+  border-left-color: var(--danger);
+}
+
+.sale-row:hover {
+  background: var(--wall);
+}
+
+.sale-row[aria-pressed='true'] {
+  background: var(--store-tint);
+}
+
+.sale-row.sale-app[aria-pressed='true'] {
+  background: var(--app-tint);
+}
+
+.sale-time {
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-size: var(--t-s);
+}
+
+.sale-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sale-channel {
+  font-weight: 650;
+}
+
+.sale-app .sale-channel {
+  color: var(--app);
+}
+
+.sale-items {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sale-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.sale-rejected .sale-end strong {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.sale-aside {
+  position: sticky;
+  top: 1.25rem;
+}
+
+.sale-inline {
+  display: none;
+  padding: 0.25rem 0 1.25rem;
+}
+
+/* El ticket: papel con la franja del canal y borde inferior recortado */
+.receipt {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 1.1rem 1.25rem 1rem;
+  border-top: 6px solid var(--store);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line), 1px 0 0 var(--line), -1px 0 0 var(--line);
+}
+
+.receipt::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 8px;
+  background: radial-gradient(circle at 6px 0, var(--paper) 6px, transparent 6.5px) 0 0 / 12px 8px repeat-x;
+}
+
+.receipt-app {
+  border-top-color: var(--app);
+}
+
+.receipt-empty {
+  border-top-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.receipt-empty p {
+  margin: 0.5rem 0;
+}
+
+.receipt-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.receipt-channel {
+  color: var(--store);
+  font-size: var(--t-s);
+  font-weight: 650;
+}
+
+.receipt-app .receipt-channel {
+  color: var(--app);
+}
+
+.receipt-ref {
+  margin: 0;
+  font-size: var(--t-l);
+  font-stretch: 112%;
+  overflow-wrap: anywhere;
+}
+
+.receipt-meta {
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+}
+
+.receipt-code {
+  overflow: hidden;
+  font-size: var(--t-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.receipt-lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.receipt-lines th {
+  padding: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-align: left;
+}
+
+.receipt-lines th.right,
+.receipt-lines td.right {
+  text-align: right;
+}
+
+.receipt-lines td {
+  padding: 0.55rem 0;
+  border-top: 1px solid #e3e9e0;
+  vertical-align: top;
+}
+
+.receipt-lines td + td {
+  padding-left: 0.75rem;
+}
+
+.receipt-name {
+  display: block;
+  font-weight: 600;
+}
+
+.receipt-sub,
+.receipt-stock {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--t-xs);
+}
+
+.receipt-stock {
+  margin-top: 0.15rem;
+}
+
+.receipt-stock strong {
+  color: var(--ink);
+}
+
+.receipt-qty {
+  font-weight: 700;
+}
+
+.receipt-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+}
+
+.receipt-total strong {
+  color: var(--ink);
+  font-size: var(--t-2xl);
+  font-stretch: 112%;
+}
+
+.receipt-void strong {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 960px) {
+  .sales-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sale-aside {
+    display: none;
+  }
+
+  .sale-inline {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .sale-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem;
+  }
+}
