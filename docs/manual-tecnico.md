@@ -459,7 +459,7 @@ curl -s localhost:8080/api/sales -H "Authorization: Bearer $TOKEN" \
 | `src/auth` | `AuthContext`: sesión en `sessionStorage`, roles, comercio elegido por los roles globales |
 | `src/components` | `Shell` (menú por rol), `StockPair` (contador tienda/app), `Modal`, `Toast`, estados |
 | `src/pages` | Login, Vender, Ventas, Inventario, Sincronización, Indicadores, Auditoría, Equipo |
-| `src/store` | Tienda en línea simulada "al toque" |
+| `src/store` | Tienda en línea simulada "al toque" (`StorePage.tsx` y su hoja `store.css`): convenciones de app de delivery con marca ficticia; no reproduce nombre, logo ni colores de Rappi |
 | `src/lib` | Carrito (reducer con montos en céntimos), formato de moneda y fechas es-PE, catálogo de la app |
 | `e2e` | Pruebas Playwright |
 
