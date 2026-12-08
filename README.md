@@ -45,7 +45,21 @@ Automatiza la sincronización del inventario de un pequeño comercio (POS) con u
 - JDK 21 o superior (probado con JDK 25) y Maven 3.9+
 - No necesita Docker: en el perfil `dev` cada servicio usa H2 en archivo (`./data/`) en modo PostgreSQL.
 
-## Puesta en marcha
+## Documentación
+
+- [Manual de usuario](docs/manual-usuario.md): uso de cada pantalla, roles y guion de demostración.
+- [Manual técnico](docs/manual-tecnico.md): arquitectura, instalación, configuración, API, datos, seguridad y pruebas.
+
+## Inicio rápido
+
+```powershell
+Copy-Item .env.example .env      # y completar los tres valores
+powershell -ExecutionPolicy Bypass -File scripts\iniciar.ps1     # -Reiniciar para datos demo limpios
+# ... abrir http://localhost:5173
+powershell -ExecutionPolicy Bypass -File scripts\detener.ps1
+```
+
+## Puesta en marcha (paso a paso)
 
 1. Configurar secretos (el `.env` **no** se versiona):
    ```powershell
@@ -110,7 +124,7 @@ Especificaciones OpenAPI exportadas y colección Postman en [`docs/api/`](docs/a
 
 ## Pruebas (casos del §9)
 
-`mvn verify` ejecuta 39 pruebas (JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria):
+`mvn verify` ejecuta 40 pruebas (JUnit 5, Mockito, Spring Boot Test + MockMvc sobre H2 en memoria):
 
 | Caso | Prueba |
 |---|---|

@@ -80,7 +80,7 @@ public class UserController {
         Long effective = guard.resolve(merchantId);
         var pageable = PageRequest.of(page, Math.min(size, 200), Sort.by("username"));
         var result = effective == null ? userRepository.findAll(pageable)
-                : userRepository.findByMerchantId(effective, pageable);
+                : userRepository.findByMerchant_Id(effective, pageable);
         return PageResponse.of(result, UserResponse::from);
     }
 
