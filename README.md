@@ -1,4 +1,4 @@
-# rappi-inventory-system — API
+# rappi-inventory-system
 
 Backend del proyecto *Propuesta de mejora mediante sistemas de información para Rappi Perú* (curso Sistema de Información Empresarial, Piura 2026).
 Automatiza la sincronización del inventario de un pequeño comercio (POS) con una plataforma de delivery simulada.
@@ -9,7 +9,7 @@ Automatiza la sincronización del inventario de un pequeño comercio (POS) con u
 ## Arquitectura
 
 ```
- POS / Admin (cliente REST)                         Cliente (pedidos)
+ POS / Admin (apps/web)                             Cliente (pedidos)
           │ JWT                                           │
           ▼                                               ▼
  ┌─────────────────┐  outbox → HTTP   ┌──────────────────────┐   PUT catálogo   ┌──────────────────┐
@@ -122,8 +122,30 @@ Especificaciones OpenAPI exportadas y colección Postman en [`docs/api/`](docs/a
 | Simulador | `RappiMockIntegrationTest` |
 | Flujo completo con los 3 servicios | `tests/simulacion.ps1` |
 
+## Frontend (`apps/web`)
+
+Una sola app React 19 + TypeScript (Vite) con tres áreas según el rol:
+
+| Ruta | Quién | Qué hace |
+|---|---|---|
+| `/vender` | Vendedor, admin de comercio | POS: ticket, cobro con `Idempotency-Key` (no duplica la venta si se reintenta) |
+| `/inventario`, `/sincronizacion`, `/indicadores`, `/auditoria`, `/equipo` | Admins y operador técnico | Inventario con stock tienda/app lado a lado, envíos a la app con reintento y caída simulada, indicadores, auditoría, usuarios |
+| `/tienda` | Público | "al toque", plataforma de delivery **ficticia** (rappi-mock-api): catálogo, carrito y pedidos |
+
+```powershell
+cd apps/web
+npm install
+npm run dev        # http://localhost:5173 (proxy /api → 8080 y /mock → 8082)
+npm test           # pruebas unitarias (vitest)
+npm run e2e        # Playwright con el Chrome del equipo; requiere los 3 servicios encendidos
+npm run build      # build de producción en dist/
+```
+
+Las pruebas E2E (`apps/web/e2e/flujo.spec.ts`) cubren CP02, CP04, CP05 y CP09/CP10 desde la interfaz, y leen
+la contraseña demo de `SEED_PASSWORD` o del `.env` de la raíz.
+
 ## Perfil `prod` y pendientes
 
 - `application-prod.yml` en cada servicio apunta a PostgreSQL (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`). Las migraciones Flyway son SQL compatible con PostgreSQL.
 - **Pendiente:** el transporte entre pos-api y el middleware es HTTP (outbox + relay). Pasar a RabbitMQ (§3.1) supone sustituir `MiddlewareClient` (pos-api) y el endpoint `/integration/events` por un publicador y un consumidor de cola; el resto (outbox, dedup y reintentos) no cambia.
-- **Pendiente:** `docker-compose.yml`, Testcontainers, k6 y Playwright, porque requieren Docker o el frontend (sprints 4 y 5).
+- **Pendiente:** `docker-compose.yml`, Testcontainers y k6, porque requieren Docker (sprint 5).
